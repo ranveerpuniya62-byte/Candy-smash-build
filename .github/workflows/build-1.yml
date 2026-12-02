@@ -13,15 +13,15 @@ jobs:
 
       - name: Extract project from zip
         run: |
-          f=""
-          if [ -f candysmash.dat ]; then f=candysmash.dat; else f=$(ls *.zip 2>/dev/null | head -n1); fi
+          # works with any name: candysmash.dat, "candysmash (1).dat", something.zip ...
+          f=$(find . -maxdepth 1 -type f \( -name 'candysmash*.dat' -o -name '*.dat' -o -name '*.zip' \) | head -n1)
           if [ -n "$f" ]; then
             rm -rf project
             mkdir -p project
             unzip -q -o "$f" -d project
-            echo "Extracted $f"
+            echo "Extracted: $f"
           else
-            echo "No candysmash.dat / zip found, using repo files as they are."
+            echo "No .dat / .zip file found, using repo files as they are."
           fi
 
       - name: Find Gradle project folder
